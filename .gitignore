@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+static/audio/
+venv/
+venv*/
+.vscode/
+.DS_Store
+*.log

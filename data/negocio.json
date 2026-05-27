@@ -1,0 +1,65 @@
+{
+  "nombre": "Bar Restaurante El Rincón",
+  "tipo": "hosteleria",
+  "descripcion": "Bar restaurante familiar en el centro, especializado en tapas y menú del día.",
+  "contacto": {
+    "telefono": "976 123 456",
+    "email": "elrincon@email.com",
+    "direccion": "Calle Mayor 12, Zaragoza",
+    "web": "www.barelrincon.com"
+  },
+  "horario": {
+    "lunes": "Cerrado",
+    "martes": "08:00 - 23:00",
+    "miercoles": "08:00 - 23:00",
+    "jueves": "08:00 - 23:00",
+    "viernes": "08:00 - 00:00",
+    "sabado": "09:00 - 00:00",
+    "domingo": "09:00 - 22:00"
+  },
+  "menu": {
+    "precio_menu_dia": "12€",
+    "incluye": "primer plato, segundo plato, postre o café y pan",
+    "horario_menu": "13:00 - 16:00 de martes a domingo",
+    "platos_destacados": [
+      "Ensaladilla rusa casera",
+      "Croquetas de jamón",
+      "Bacalao al pil-pil",
+      "Chuletillas de cordero",
+      "Torrijas caseras"
+    ],
+    "opciones_vegetarianas": true,
+    "alergenos": "Consultar en sala para información sobre alérgenos"
+  },
+  "reservas": {
+    "acepta_reservas": true,
+    "como_reservar": "Por teléfono llamando al 976 123 456 o por WhatsApp",
+    "antelacion_minima": "Con al menos 2 horas de antelación",
+    "grupos_grandes": "Para grupos de más de 10 personas llamar con 48 horas de antelación"
+  },
+  "servicios": [
+    "Terraza exterior en verano",
+    "Parking cercano en Calle del Coso",
+    "Menú infantil disponible",
+    "Acepta tarjetas de crédito",
+    "WiFi gratuito para clientes"
+  ],
+  "faq": [
+    {
+      "pregunta": "¿Tenéis menú del día?",
+      "respuesta": "Sí, ofrecemos menú del día de martes a domingo de 13:00 a 16:00 por 12€, incluye primer plato, segundo, postre o café y pan."
+    },
+    {
+      "pregunta": "¿Hacéis reservas?",
+      "respuesta": "Sí aceptamos reservas por teléfono o WhatsApp en el 976 123 456. Para grupos de más de 10 personas, con 48 horas de antelación."
+    },
+    {
+      "pregunta": "¿Cuándo estáis abiertos?",
+      "respuesta": "Abrimos de martes a domingo. Entre semana de 8:00 a 23:00, viernes y sábado hasta medianoche, y los domingos hasta las 22:00. Los lunes cerramos."
+    },
+    {
+      "pregunta": "¿Tenéis opciones vegetarianas?",
+      "respuesta": "Sí, disponemos de opciones vegetarianas. Consulta con nuestro personal en sala para ver las opciones del día."
+    }
+  ]
+}

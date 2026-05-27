@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVNL – {{ negocio.nombre }}</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🤖</span>
+        <div>
+          <h1>AVNL</h1>
+          <p>Asistente virtual de <strong>{{ negocio.nombre }}</strong></p>
+        </div>
+      </div>
+      <span class="status-badge" id="statusBadge">● En línea</span>
+    </div>
+  </header>
+
+  <!-- CHAT -->
+  <main class="chat-wrapper">
+    <div class="chat-box" id="chatBox">
+
+      <!-- Mensaje de bienvenida -->
+      <div class="message bot">
+        <div class="avatar">🤖</div>
+        <div class="bubble">
+          ¡Hola! Soy el asistente virtual de <strong>{{ negocio.nombre }}</strong>. 
+          ¿En qué puedo ayudarte? Puedes preguntarme por el horario, la carta, 
+          reservas o cualquier otra duda. 😊
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Indicador de escritura -->
+    <div class="typing-indicator" id="typingIndicator" style="display:none;">
+      <span></span><span></span><span></span>
+    </div>
+
+    <!-- Barra de entrada -->
+    <div class="input-bar">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Escribe tu pregunta..."
+        autocomplete="off"
+        maxlength="500"
+      />
+      <button id="btnMic" class="btn-mic" title="Hablar">🎤</button>
+      <button id="btnSend" class="btn-send" title="Enviar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Control de voz activo -->
+    <div class="voice-controls" id="voiceControls" style="display:none;">
+      <button id="btnStopAudio" class="btn-stop">⏹ Detener audio</button>
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleVoice" checked />
+        Respuesta en voz
+      </label>
+    </div>
+
+  </main>
+
+  <!-- PANEL LATERAL (info del negocio) -->
+  <aside class="info-panel">
+    <h2>📍 Información</h2>
+    <div class="info-block">
+      <h3>Horario</h3>
+      <ul id="horarioList"></ul>
+    </div>
+    <div class="info-block">
+      <h3>Contacto</h3>
+      <p>📞 {{ negocio.contacto.telefono }}</p>
+      <p>📧 {{ negocio.contacto.email }}</p>
+      <p>📌 {{ negocio.contacto.direccion }}</p>
+    </div>
+  </aside>
+
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>
