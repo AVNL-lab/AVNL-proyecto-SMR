@@ -10,7 +10,6 @@ import uuid
 import requests
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request, send_from_directory
-from groq import Groq
 from gtts import gTTS
 
 load_dotenv(os.path.join(os.path.dirname(__file__), "../.env"))

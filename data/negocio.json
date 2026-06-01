@@ -1,65 +1,74 @@
 {
-  "nombre": "Bar Restaurante El Rincón",
+  "nombre": "Taberna Los Enlaces",
   "tipo": "hosteleria",
-  "descripcion": "Bar restaurante familiar en el centro, especializado en tapas y menú del día.",
+  "descripcion": "Taberna moderna en el corazón de Zaragoza, especializada en tapas de autor y vinos de la tierra. Fusionamos la tradición aragonesa con un toque contemporáneo.",
   "contacto": {
     "telefono": "976 123 456",
-    "email": "elrincon@email.com",
-    "direccion": "Calle Mayor 12, Zaragoza",
-    "web": "www.barelrincon.com"
+    "email": "hola@tabernalosenalces.com",
+    "direccion": "Calle de las Armas 14, Zaragoza",
+    "web": "www.tabernalosenalces.com"
   },
   "horario": {
     "lunes": "Cerrado",
-    "martes": "08:00 - 23:00",
-    "miercoles": "08:00 - 23:00",
-    "jueves": "08:00 - 23:00",
-    "viernes": "08:00 - 00:00",
-    "sabado": "09:00 - 00:00",
-    "domingo": "09:00 - 22:00"
+    "martes": "13:00 - 16:00 y 20:00 - 23:30",
+    "miercoles": "13:00 - 16:00 y 20:00 - 23:30",
+    "jueves": "13:00 - 16:00 y 20:00 - 23:30",
+    "viernes": "13:00 - 16:00 y 20:00 - 00:30",
+    "sabado": "13:00 - 16:30 y 20:00 - 00:30",
+    "domingo": "13:00 - 16:30"
   },
   "menu": {
-    "precio_menu_dia": "12€",
-    "incluye": "primer plato, segundo plato, postre o café y pan",
+    "precio_menu_dia": "14€",
+    "incluye": "primer plato, segundo plato, postre o café, pan y bebida incluida",
     "horario_menu": "13:00 - 16:00 de martes a domingo",
     "platos_destacados": [
-      "Ensaladilla rusa casera",
-      "Croquetas de jamón",
-      "Bacalao al pil-pil",
-      "Chuletillas de cordero",
-      "Torrijas caseras"
+      "Migas aragonesas con uvas y chorizo",
+      "Croquetas de ternasco de Aragón",
+      "Bacalao al ajoarriero",
+      "Ternasco asado con patatas a lo pobre",
+      "Melocotón de Calanda con helado de vainilla"
     ],
     "opciones_vegetarianas": true,
-    "alergenos": "Consultar en sala para información sobre alérgenos"
+    "alergenos": "Consultar carta de alérgenos en sala o llamando al 976 123 456"
   },
   "reservas": {
     "acepta_reservas": true,
-    "como_reservar": "Por teléfono llamando al 976 123 456 o por WhatsApp",
+    "como_reservar": "Por teléfono o WhatsApp al 976 123 456, o hablando conmigo ahora mismo",
     "antelacion_minima": "Con al menos 2 horas de antelación",
-    "grupos_grandes": "Para grupos de más de 10 personas llamar con 48 horas de antelación"
+    "grupos_grandes": "Para grupos de más de 8 personas, con 48 horas de antelación y menú cerrado"
   },
   "servicios": [
-    "Terraza exterior en verano",
-    "Parking cercano en Calle del Coso",
+    "Terraza interior climatizada",
+    "Carta de vinos DO Cariñena y DO Campo de Borja",
     "Menú infantil disponible",
-    "Acepta tarjetas de crédito",
-    "WiFi gratuito para clientes"
+    "Acepta tarjetas y Bizum",
+    "WiFi gratuito",
+    "Parking en Calle César Augusto a 3 minutos"
   ],
   "faq": [
     {
       "pregunta": "¿Tenéis menú del día?",
-      "respuesta": "Sí, ofrecemos menú del día de martes a domingo de 13:00 a 16:00 por 12€, incluye primer plato, segundo, postre o café y pan."
+      "respuesta": "Sí, de martes a domingo de 13:00 a 16:00 por 14€. Incluye primer plato, segundo, postre o café, pan y bebida. Hoy tenemos ternasco asado como segundo estrella."
     },
     {
       "pregunta": "¿Hacéis reservas?",
-      "respuesta": "Sí aceptamos reservas por teléfono o WhatsApp en el 976 123 456. Para grupos de más de 10 personas, con 48 horas de antelación."
+      "respuesta": "Claro, puedo gestionarte la reserva ahora mismo. Dime el día, la hora y el número de personas y lo compruebo al momento."
     },
     {
       "pregunta": "¿Cuándo estáis abiertos?",
-      "respuesta": "Abrimos de martes a domingo. Entre semana de 8:00 a 23:00, viernes y sábado hasta medianoche, y los domingos hasta las 22:00. Los lunes cerramos."
+      "respuesta": "Abrimos de martes a domingo en horario de comidas de 13:00 a 16:00, y cenas de 20:00 a 23:30. Los viernes y sábados hasta las 00:30. Los lunes cerramos."
     },
     {
       "pregunta": "¿Tenéis opciones vegetarianas?",
-      "respuesta": "Sí, disponemos de opciones vegetarianas. Consulta con nuestro personal en sala para ver las opciones del día."
+      "respuesta": "Sí, tenemos platos vegetarianos en carta y podemos adaptar el menú del día. Consúltanos al reservar y lo preparamos con antelación."
+    },
+    {
+      "pregunta": "¿Dónde estáis?",
+      "respuesta": "Estamos en Calle de las Armas 14, en el centro de Zaragoza, a cinco minutos andando del Pilar. Hay parking en Calle César Augusto a tres minutos."
+    },
+    {
+      "pregunta": "¿Tenéis terraza?",
+      "respuesta": "Sí, tenemos una terraza interior climatizada disponible todo el año. En verano también abrimos la terraza exterior. Puedes pedirla al reservar."
     }
   ]
 }

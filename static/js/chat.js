@@ -1,24 +1,22 @@
 /**
- * AVNL — Frontend JS
- * Gestiona: chat texto, síntesis de voz (gTTS via backend), reconocimiento de voz (Web Speech API)
+ * AVNL — chat.js
+ * Compatible con el nuevo HTML minimalista
  */
 
-// ── Estado ─────────────────────────────────────────────────────────────────────
-const historial = [];       // [{role, content}, ...]
-let audioActual = null;     // Audio reproduciéndose
-let reconociendo = false;   // Micrófono activo
+const historial = [];
+let audioActual  = null;
+let reconociendo = false;
 
-// ── Referencias DOM ────────────────────────────────────────────────────────────
-const chatBox        = document.getElementById("chatBox");
-const userInput      = document.getElementById("userInput");
-const btnSend        = document.getElementById("btnSend");
-const btnMic         = document.getElementById("btnMic");
-const btnStopAudio   = document.getElementById("btnStopAudio");
-const toggleVoice    = document.getElementById("toggleVoice");
-const voiceControls  = document.getElementById("voiceControls");
+const chatBox         = document.getElementById("chatBox");
+const userInput       = document.getElementById("userInput");
+const btnSend         = document.getElementById("btnSend");
+const btnMic          = document.getElementById("btnMic");
+const btnStopAudio    = document.getElementById("btnStopAudio");
+const toggleVoice     = document.getElementById("toggleVoice");
+const voiceControls   = document.getElementById("voiceControls");
 const typingIndicator = document.getElementById("typingIndicator");
 
-// ── Cargar horario en panel lateral ───────────────────────────────────────────
+// ── Horario ────────────────────────────────────────────────────────────────────
 async function cargarHorario() {
   try {
     const res  = await fetch("/negocio");
@@ -26,28 +24,41 @@ async function cargarHorario() {
     const lista = document.getElementById("horarioList");
     if (!lista || !data.horario) return;
 
-    const dias = { lunes:"Lunes", martes:"Martes", miercoles:"Miércoles",
-                   jueves:"Jueves", viernes:"Viernes", sabado:"Sábado", domingo:"Domingo" };
+    const dias = {
+      lunes:"Lun", martes:"Mar", miercoles:"Mié",
+      jueves:"Jue", viernes:"Vie", sabado:"Sáb", domingo:"Dom"
+    };
 
     Object.entries(data.horario).forEach(([key, val]) => {
       const li = document.createElement("li");
       const cerrado = val.toLowerCase() === "cerrado";
-      li.innerHTML = `<strong>${dias[key]}</strong> <span class="${cerrado ? 'closed' : ''}">${val}</span>`;
+      li.innerHTML = `<strong>${dias[key] || key}</strong>
+                      <span class="${cerrado ? 'closed' : ''}">${val}</span>`;
       lista.appendChild(li);
     });
   } catch (e) {
-    console.warn("No se pudo cargar el horario:", e);
+    console.warn("Horario no disponible:", e);
   }
 }
 
-// ── Añadir mensaje al chat ─────────────────────────────────────────────────────
+// ── Timestamp ─────────────────────────────────────────────────────────────────
+function ahora() {
+  return new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+}
+
+// ── Añadir mensaje ─────────────────────────────────────────────────────────────
 function añadirMensaje(rol, texto, conBotonVoz = false) {
   const wrapper = document.createElement("div");
   wrapper.className = `message ${rol}`;
 
   const avatar = document.createElement("div");
-  avatar.className = "avatar";
-  avatar.textContent = rol === "bot" ? "🤖" : "👤";
+  avatar.className = "msg-avatar";
+  avatar.innerHTML = rol === "bot"
+    ? `<i data-lucide="bot"></i>`
+    : `<i data-lucide="user"></i>`;
+
+  const content = document.createElement("div");
+  content.className = "msg-content";
 
   const bubble = document.createElement("div");
   bubble.className = "bubble";
@@ -56,26 +67,43 @@ function añadirMensaje(rol, texto, conBotonVoz = false) {
   if (conBotonVoz && rol === "bot") {
     const btnVoz = document.createElement("button");
     btnVoz.className = "btn-audio";
-    btnVoz.innerHTML = "🔊 Escuchar";
+    btnVoz.innerHTML = `<i data-lucide="volume-2"></i> Escuchar`;
     btnVoz.addEventListener("click", () => reproducirTexto(texto));
     bubble.appendChild(document.createElement("br"));
     bubble.appendChild(btnVoz);
   }
 
-  wrapper.appendChild(avatar);
-  wrapper.appendChild(bubble);
+  const time = document.createElement("span");
+  time.className = "msg-time";
+  time.textContent = ahora();
+
+  content.appendChild(bubble);
+  content.appendChild(time);
+
+  if (rol === "bot") {
+    wrapper.appendChild(avatar);
+    wrapper.appendChild(content);
+  } else {
+    wrapper.appendChild(content);
+    wrapper.appendChild(avatar);
+  }
+
   chatBox.appendChild(wrapper);
   chatBox.scrollTop = chatBox.scrollHeight;
+
+  // Re-init lucide para los nuevos iconos
+  if (typeof lucide !== "undefined") lucide.createIcons();
+
   return wrapper;
 }
 
-// ── Mostrar/ocultar indicador de escritura ─────────────────────────────────────
+// ── Typing ────────────────────────────────────────────────────────────────────
 function mostrarTyping(visible) {
   typingIndicator.style.display = visible ? "flex" : "none";
   if (visible) chatBox.scrollTop = chatBox.scrollHeight;
 }
 
-// ── Enviar mensaje ─────────────────────────────────────────────────────────────
+// ── Enviar ────────────────────────────────────────────────────────────────────
 async function enviarMensaje() {
   const texto = userInput.value.trim();
   if (!texto) return;
@@ -100,7 +128,6 @@ async function enviarMensaje() {
     historial.push({ role: "assistant", content: respuesta });
     añadirMensaje("bot", respuesta, true);
 
-    // Reproducir automáticamente si está activado
     if (toggleVoice.checked) {
       voiceControls.style.display = "flex";
       reproducirTexto(respuesta);
@@ -108,25 +135,23 @@ async function enviarMensaje() {
 
   } catch (err) {
     mostrarTyping(false);
-    añadirMensaje("bot", "⚠️ Error de conexión. Inténtalo de nuevo.");
-    console.error("Error al enviar mensaje:", err);
+    añadirMensaje("bot", "Error de conexión. Inténtalo de nuevo.");
+    console.error(err);
   } finally {
     btnSend.disabled = false;
     userInput.focus();
   }
 }
 
-// ── Reproducir texto (gTTS via backend) ───────────────────────────────────────
+// ── TTS ───────────────────────────────────────────────────────────────────────
 async function reproducirTexto(texto) {
   detenerAudio();
-
   try {
     const res = await fetch("/voz", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ texto })
     });
-
     const data = await res.json();
     if (data.url_audio) {
       audioActual = new Audio(data.url_audio);
@@ -134,11 +159,10 @@ async function reproducirTexto(texto) {
       audioActual.onended = () => { audioActual = null; };
     }
   } catch (err) {
-    console.warn("Error al generar audio:", err);
+    console.warn("Error TTS:", err);
   }
 }
 
-// ── Detener audio ──────────────────────────────────────────────────────────────
 function detenerAudio() {
   if (audioActual) {
     audioActual.pause();
@@ -147,64 +171,51 @@ function detenerAudio() {
   }
 }
 
-// ── Reconocimiento de voz (Web Speech API) ─────────────────────────────────────
+// ── STT ───────────────────────────────────────────────────────────────────────
 function iniciarReconocimientoVoz() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    alert("Tu navegador no soporta reconocimiento de voz. Prueba con Chrome.");
-    return;
-  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert("Tu navegador no soporta reconocimiento de voz. Usa Chrome o Brave."); return; }
 
   if (reconociendo) {
     reconociendo = false;
     btnMic.classList.remove("active");
-    btnMic.title = "Hablar";
     return;
   }
 
-  const recognition = new SpeechRecognition();
-  recognition.lang = "es-ES";
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
+  const rec = new SR();
+  rec.lang = "es-ES";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
 
-  recognition.onstart = () => {
-    reconociendo = true;
-    btnMic.classList.add("active");
-    btnMic.title = "Escuchando... (clic para cancelar)";
-  };
+  rec.onstart  = () => { reconociendo = true;  btnMic.classList.add("active"); };
+  rec.onresult = (e) => { userInput.value = e.results[0][0].transcript; enviarMensaje(); };
+  rec.onerror  = ()  => { btnMic.classList.remove("active"); reconociendo = false; };
+  rec.onend    = ()  => { btnMic.classList.remove("active"); reconociendo = false; };
 
-  recognition.onresult = (event) => {
-    const transcripcion = event.results[0][0].transcript;
-    userInput.value = transcripcion;
-    enviarMensaje();
-  };
-
-  recognition.onerror = (event) => {
-    console.error("Error de reconocimiento:", event.error);
-    btnMic.classList.remove("active");
-    reconociendo = false;
-  };
-
-  recognition.onend = () => {
-    btnMic.classList.remove("active");
-    reconociendo = false;
-    btnMic.title = "Hablar";
-  };
-
-  recognition.start();
+  rec.start();
 }
 
-// ── Event listeners ───────────────────────────────────────────────────────────
+// ── Placeholder dinámico ──────────────────────────────────────────────────────
+const placeholders = [
+  "Escribe tu pregunta...",
+  "¿Quieres hacer una reserva?",
+  "Pregúntame por la carta...",
+  "¿A qué hora abrís?",
+];
+let pIdx = 0;
+setInterval(() => {
+  if (document.activeElement !== userInput) {
+    pIdx = (pIdx + 1) % placeholders.length;
+    userInput.placeholder = placeholders[pIdx];
+  }
+}, 3500);
+
+// ── Events ────────────────────────────────────────────────────────────────────
 btnSend.addEventListener("click", enviarMensaje);
 btnMic.addEventListener("click", iniciarReconocimientoVoz);
 btnStopAudio.addEventListener("click", detenerAudio);
-
 userInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    enviarMensaje();
-  }
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviarMensaje(); }
 });
 
 // ── Init ──────────────────────────────────────────────────────────────────────
